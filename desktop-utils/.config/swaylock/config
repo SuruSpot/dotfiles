@@ -1,0 +1,50 @@
+# Swaylock config — Omarchy dark style
+# ~/.config/swaylock/config
+
+ignore-empty-password
+show-failed-attempts
+daemonize
+
+# Colors
+color=0e0e14ff
+inside-color=0e0e14ff
+inside-clear-color=0e0e14ff
+inside-caps-lock-color=0e0e14ff
+inside-ver-color=0e0e14ff
+inside-wrong-color=0e0e14ff
+
+ring-color=444444ff
+ring-clear-color=82E0AAff
+ring-caps-lock-color=E8B970ff
+ring-ver-color=82E0AAff
+ring-wrong-color=E87070ff
+
+line-color=00000000
+line-clear-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000
+
+key-hl-color=82E0AAff
+bs-hl-color=E87070ff
+
+text-color=e0e0e0ff
+text-clear-color=82E0AAff
+text-caps-lock-color=E8B970ff
+text-ver-color=82E0AAff
+text-wrong-color=E87070ff
+
+separator-color=00000000
+
+# Indicator
+indicator-radius=80
+indicator-thickness=6
+indicator-caps-lock
+
+# Font
+font=JetBrains Mono
+font-size=16
+
+# Clock / time in lock screen
+clock
+timestr=%H:%M
+datestr=%A, %B %e

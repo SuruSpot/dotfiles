@@ -1,0 +1,13 @@
+#!/bin/bash
+export PATH="$HOME/.local/bin:$PATH"
+
+selected=$(cliphist list | rofi -dmenu -p "Clipboard")
+if [ -z "$selected" ]; then
+    exit
+fi
+
+if echo "$selected" | grep -q "\[\[ binary data.*\]\]"; then
+    echo "$selected" | cliphist decode | wl-copy -t image/png
+else
+    echo "$selected" | cliphist decode | wl-copy
+fi

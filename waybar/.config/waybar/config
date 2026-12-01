@@ -1,0 +1,120 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 36,
+  "margin": "8px 8px 0 8px",
+  "exclusive": true,
+  "modules-left": [
+    "custom/arch",
+    "hyprland/workspaces",
+    "hyprland/window"
+  ],
+  "modules-center": [
+    "custom/pomodoro",
+    "clock"
+  ],
+  "modules-right": [
+    "network#speed",
+    "cpu",
+    "memory",
+    "network#wifi",
+    "bluetooth",
+    "battery",
+    "custom/notification"
+  ],
+  "custom/arch": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "~/.config/hypr/scripts/main-menu.sh"
+  },
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "format": "{id}",
+    "on-click": "activate"
+  },
+  "hyprland/window": {
+    "max-length": 30,
+    "separate-outputs": true
+  },
+  "clock": {
+    "format": "{:%I:%M %p | %d %a}",
+    "tooltip": true,
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "on-click": "gsimplecal"
+  },
+  "network#speed": {
+    "format": "<span size='large'>󰇚</span> {bandwidthDownBytes}",
+    "format-disconnected": "",
+    "interval": 1,
+    "tooltip": false
+  },
+  "cpu": {
+    "format": "<span size='large'>󰻠</span> {usage}%",
+    "interval": 2,
+    "tooltip": true,
+    "tooltip-format": "CPU: {usage}%\nLoad: {load}"
+  },
+  "memory": {
+    "format": "<span size='large'>󰍛</span> {percentage}%",
+    "interval": 2,
+    "tooltip": true,
+    "tooltip-format": "Used: {used:0.1f}GB / {total:0.1f}GB"
+  },
+  "network#wifi": {
+    "format": "<span size='large'>󰖩</span>",
+    "format-disconnected": "<span color='#f38ba8'><span size='large'>󰖩</span></span>",
+    "interval": 5,
+    "tooltip": true,
+    "tooltip-format": "{essid} ({signalStrength}%)\n{ipaddr}",
+    "tooltip-format-disconnected": "Disconnected",
+    "on-click": "nm-connection-editor"
+  },
+  "bluetooth": {
+    "format": "<span size='large'>󰂯</span>",
+    "format-disabled": "<span color='#555'><span size='large'>󰂲</span></span>",
+    "format-off": "<span color='#555'><span size='large'>󰂲</span></span>",
+    "format-connected": "<span size='large'>󰂱</span>",
+    "tooltip": true,
+    "tooltip-format": "{controller_alias}\n{num_connections} connected",
+    "tooltip-format-connected": "{controller_alias}\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "blueman-manager"
+  },
+  "battery": {
+    "interval": 5,
+    "states": {
+      "warning": 20,
+      "critical": 10
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "<span size='large'>󰂄</span> {capacity}%",
+    "format-plugged": "<span size='large'>󰂄</span> {capacity}%",
+    "format-icons": [
+      "<span color='#f38ba8'><span size='large'>󰁺</span></span>",
+      "<span color='#f9e2af'><span size='large'>󰁻</span></span>",
+      "<span color='#f9e2af'><span size='large'>󰁼</span></span>",
+      "<span size='large'>󰁽</span>",
+      "<span size='large'>󰁾</span>",
+      "<span size='large'>󰁿</span>",
+      "<span size='large'>󰂀</span>",
+      "<span size='large'>󰂁</span>",
+      "<span size='large'>󰂂</span>",
+      "<span size='large'>󰁹</span>"
+    ]
+  },
+  "custom/pomodoro": {
+    "exec": "~/.config/hypr/scripts/pomodoro.py status",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "~/.config/hypr/scripts/pomodoro.py toggle",
+    "on-click-right": "~/.config/hypr/scripts/pomodoro.py reset",
+    "on-scroll-up": "~/.config/hypr/scripts/pomodoro.py skip",
+    "on-scroll-down": "~/.config/hypr/scripts/pomodoro.py skip"
+  },
+  "custom/notification": {
+    "format": "<span size='large'>󰂚</span>",
+    "on-click": "swaync-client -t -sw",
+    "tooltip": false
+  }
+}

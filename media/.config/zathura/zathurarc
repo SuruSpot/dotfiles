@@ -1,0 +1,26 @@
+# Zathura Manga/Ebook Optimized Config
+set guioptions ""
+set adjust-open "best-fit"
+set window-title-basename "true"
+set selection-clipboard "clipboard"
+set render-loading "false"
+set scroll-page-aware "true"
+set scroll-full-overlap 0.01
+
+# Easy Keybinds for Manga Reading
+map [normal] <Right> navigate next
+map [normal] <Left> navigate previous
+map [normal] l navigate next
+map [normal] h navigate previous
+map [normal] j scroll down
+map [normal] k scroll up
+map [normal] <Space> navigate next
+map [normal] <BackSpace> navigate previous
+
+# Colors (Clean Dark Theme)
+set default-bg "#070707"
+set default-fg "#FFFFFF"
+set statusbar-bg "#070707"
+set statusbar-fg "#888888"
+set completion-bg "#111111"
+set completion-fg "#FFFFFF"

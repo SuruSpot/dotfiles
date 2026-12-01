@@ -1,0 +1,58 @@
+# ytkew configuration. Edit freely -- ytkew only reads this file.
+# Runtime state (volume, shuffle, repeat) is kept separately in state.toml.
+
+visualizer_height = 6
+visualizer_bar_width = 2
+visualizer_mode = "bars"      # bars | braille | off
+
+cover_mode = "auto"           # which renderer to use for album art:
+                              #   auto   - kitty if available, else blocks
+                              #   kitty  - kitty graphics protocol
+                              #   sixel  - sixel (needs an accurate cell_px)
+                              #   blocks - truecolor half-blocks, works anywhere
+                              # `b` shows and hides the art; it does not
+                              # change the renderer. Cycle renderers from the
+                              # escape menu.
+cell_px = [0, 0]              # cell size in px for sixel. [0,0] = unset.
+                              # Easiest way to set it: run ytkew, press `b`
+                              # until you see sixel, then `[` and `]` to
+                              # resize until it fits. It saves automatically.
+side_pane = "queue"           # off | queue | library -- what to show beside
+                              # the now-playing column on a wide terminal
+library_layout = "columns"    # columns | tree -- columns puts each level
+                              # side by side, file-manager style, and falls
+                              # back to the tree when the pane is too narrow
+cover_enabled = true
+
+# Colours. "cover" takes them from the album art, which is the default and
+# what kew does. Or pick a built-in:
+#   gruvbox  nord  dracula  catppuccin  tokyonight
+#   everforest  rosepine  solarized  matrix  mono
+# Add your own by dropping a .toml file in themes/ -- see themes/README.txt.
+# esc -> options -> theme switches at runtime and remembers your choice.
+theme = "cover"
+
+# With theme = "custom", these three are borders, secondary text, accent.
+# theme = "custom"
+# theme_colors = ["#504945", "#d5c4a1", "#fabd2f"]
+
+accent_color = 6              # ANSI index, used only as a last resort
+
+# ytdlp_path = ""             # where to find yt-dlp. Empty searches PATH,
+                              # trying yt-dlp then youtube-dl. Set it if
+                              # yours lives somewhere unusual.
+
+keys = "kew"                  # kew | vim -- vim swaps navigation for vim
+                              # motions (gg, G, ctrl+d/u, dd, x, J/K) and
+                              # moves next/prev track to H/L
+initial_volume = 100.0        # only applies before state.toml exists
+volume_max = 100.0            # raise to at most 130 to allow boosting quiet
+                              # tracks; above 100 mpv adds plain digital gain
+                              # with nothing to catch the peaks, so loud
+                              # material will clip and sound fuzzy
+volume_step = 5.0
+seek_step = 5.0
+
+autoplay_radio = true         # append a radio mix behind a played search hit
+save_repeat_shuffle = false   # remember shuffle/repeat across restarts
+hide_help = false

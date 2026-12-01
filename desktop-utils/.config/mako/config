@@ -1,0 +1,18 @@
+# --- TYPOGRAPHY ---
+font=JetBrainsMono Nerd Font 12
+text-color=#ffffff
+
+# --- THE GLASS LOOK ---
+# 60% opaque black to match Waybar and Rofi
+background-color=#00000099 
+
+# A sharp, 2px solid border using your earthy green
+border-size=2
+border-color=#82E0AA
+border-radius=0
+
+# --- BEHAVIOR ---
+# Disappear automatically after 5 seconds
+default-timeout=5000
+margin=15
+padding=15

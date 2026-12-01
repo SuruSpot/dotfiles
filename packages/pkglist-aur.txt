@@ -1,0 +1,16 @@
+ani-cli
+antigravity
+audiorelay
+f3
+legcord-bin
+localsend-bin
+python-pywal
+quickshell-git
+rtl8821ce-dkms-git
+sddm-silent-theme
+spicetify-cli
+spotify
+thorium-browser-bin
+tty-clock
+wlogout
+yay

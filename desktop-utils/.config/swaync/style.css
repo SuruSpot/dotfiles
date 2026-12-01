@@ -1,0 +1,186 @@
+/* ============================================================
+   SWAYNC STYLE — OMARCHY DARK THEME
+   ============================================================ */
+
+@define-color accent #E8C070;
+@define-color bg     #0e0e14;
+@define-color bg1    #16161e;
+@define-color fg      #e0e0e0;
+@define-color fg-dim  #888888;
+@define-color border  rgba(130, 224, 170, 0.2);
+
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+}
+
+/* ---- CONTROL CENTER PANEL ---- */
+.control-center {
+    background-color: alpha(@bg, 0.95);
+    border-radius: 12px;
+    border: 1px solid @border;
+    padding: 12px;
+    margin: 8px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.6);
+}
+
+/* ---- NOTIFICATIONS LIST ---- */
+.notification-row {
+    outline: none;
+    margin: 4px 0;
+}
+
+.notification-row:focus,
+.notification-row:hover {
+    opacity: 1;
+}
+
+.notification {
+    border-radius: 10px;
+    background: @bg1;
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 12px 14px;
+    margin: 4px 0;
+    transition: all 200ms ease;
+}
+
+.notification:hover {
+    border-color: @border;
+}
+
+/* ---- NOTIFICATION CONTENT ---- */
+.notification-content {
+    background: transparent;
+    padding: 4px 0;
+}
+
+.summary {
+    font-size: 13px;
+    font-weight: 600;
+    color: @fg;
+}
+
+.body {
+    font-size: 12px;
+    color: @fg-dim;
+    margin-top: 2px;
+}
+
+.app-name {
+    font-size: 11px;
+    color: @accent;
+    font-weight: 500;
+}
+
+.timestamp {
+    font-size: 10px;
+    color: @fg-dim;
+}
+
+/* ---- URGENCY LEVELS ---- */
+.notification.low {
+    border-left: 3px solid @fg-dim;
+}
+
+.notification.normal {
+    border-left: 3px solid @accent;
+}
+
+.notification.critical {
+    border-left: 3px solid #E87070;
+    background: rgba(232, 112, 112, 0.08);
+}
+
+/* ---- NOTIFICATION BUTTONS ---- */
+.notification-default-action,
+.notification-action {
+    padding: 6px 12px;
+    margin: 4px 2px 0;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+    color: @fg;
+    font-size: 12px;
+    transition: all 150ms ease;
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+    background: rgba(130, 224, 170, 0.15);
+    border-color: @border;
+    color: @accent;
+}
+
+/* ---- CLOSE BUTTON ---- */
+.close-button {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+    color: @fg-dim;
+    padding: 2px;
+    min-width: 22px;
+    min-height: 22px;
+}
+
+.close-button:hover {
+    background: rgba(232, 112, 112, 0.2);
+    color: #E87070;
+    border-color: #E87070;
+}
+
+/* ---- HEADER / WIDGET AREA ---- */
+.widget-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: @fg;
+    padding: 6px 4px;
+}
+
+.widget-title > button {
+    font-size: 11px;
+    color: @fg-dim;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 4px 10px;
+}
+
+.widget-title > button:hover {
+    color: @accent;
+    border-color: @border;
+}
+
+/* ---- DND / MPRIS WIDGETS ---- */
+.widget-dnd {
+    padding: 8px 4px;
+    color: @fg;
+    font-size: 13px;
+}
+
+.widget-dnd > switch {
+    border-radius: 20px;
+}
+
+.widget-dnd > switch:checked {
+    background: @accent;
+}
+
+/* ---- SCROLLBAR ---- */
+scrollbar {
+    background: transparent;
+}
+
+scrollbar slider {
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    min-width: 4px;
+}
+
+scrollbar slider:hover {
+    background: rgba(130, 224, 170, 0.3);
+}
+
+/* ---- EMPTY PLACEHOLDER ---- */
+.blank-window {
+    background: transparent;
+}

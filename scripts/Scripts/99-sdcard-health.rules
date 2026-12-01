@@ -1,0 +1,12 @@
+# /etc/udev/rules.d/99-sdcard-health.rules
+# Sends a desktop notification when an SD card or USB storage device is inserted.
+# Triggers: /home/suryansh/Scripts/sdcard-hotplug-notify.sh
+
+# Match SD/MMC cards
+ACTION=="add", SUBSYSTEM=="block", KERNEL=="mmcblk[0-9]", \
+    RUN+="/home/suryansh/Scripts/sdcard-hotplug-notify.sh /dev/%k"
+
+# Match USB mass storage (whole disk only, not partitions)
+ACTION=="add", SUBSYSTEM=="block", KERNEL=="sd[b-z]", ENV{DEVTYPE}=="disk", \
+    ATTRS{removable}=="1", \
+    RUN+="/home/suryansh/Scripts/sdcard-hotplug-notify.sh /dev/%k"

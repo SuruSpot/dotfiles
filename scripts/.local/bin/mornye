@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+
+SHIM="$HOME/.local/lib/mornye_notitlebar.so"
+APPIMAGE="$HOME/Applications/Mornye-v5.3.0-linux-x86_64.AppImage"
+
+if [ ! -x "$APPIMAGE" ]; then
+    for candidate in "$HOME"/Applications/Mornye-*.AppImage; do
+        if [ -x "$candidate" ]; then
+            APPIMAGE="$candidate"
+            break
+        fi
+    done
+fi
+
+if [ -r "$SHIM" ]; then
+    export LD_PRELOAD="${SHIM}${LD_PRELOAD:+:$LD_PRELOAD}"
+fi
+
+exec "$APPIMAGE" "$@"

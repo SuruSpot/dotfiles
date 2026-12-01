@@ -1,0 +1,46 @@
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+*.tmp
+*.orig
+
+# Backup & scratch files
+*.bak
+*.bak-*
+*.bkp
+*.save
+*.save.*
+
+# Python / build artifacts
+__pycache__/
+*.py[cod]
+build/
+result/
+.builds_hash
+*.o
+*.so
+
+# Runtime-generated desktop state
+quickshell/.config/quickshell/theme.conf
+quickshell/.config/quickshell/wallpaper.conf
+quickshell/.config/quickshell/monitor-manager.conf
+quickshell/.config/quickshell/theme-switcher/wallpaper-theme.json
+hypr/.config/hypr/theme-borders.lua
+terminal/.config/kitty/theme-colors.conf
+
+# Sensitive / local-only state (never commit)
+*cookie*.txt
+*secret*
+*token*
+*.key
+*.pem
+*.db
+*.sqlite
+state.toml
+sub.json
+.zsh_history
+.bash_history*
+.zcompdump*

@@ -1,0 +1,26 @@
+#!/bin/bash
+# Start Jellyfin server as the current user
+jellyfin --webdir /usr/share/jellyfin/web &
+SERVER_PID=$!
+
+echo "================================================="
+echo " Starting Jellyfin Server..."
+echo "================================================="
+echo ""
+echo "Waiting for the server to be ready..."
+
+# Give it a few seconds to initialize
+sleep 5
+
+echo "Opening the web interface in your browser..."
+xdg-open "http://localhost:8096" >/dev/null 2>&1
+
+echo ""
+echo "================================================="
+echo " Jellyfin is now running!"
+echo " Keep this window open while you use Jellyfin."
+echo " To stop the server, close this window or press Ctrl+C."
+echo "================================================="
+
+# Wait for the server process so the terminal stays open
+wait $SERVER_PID

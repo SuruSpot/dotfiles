@@ -1,0 +1,15 @@
+* {{
+    wal-bg: {background};
+    wal-bg-alpha: rgba({background.rgb}, 0.7);
+    wal-bg-alt: rgba({color0.rgb}, 0.4);
+    wal-fg: {foreground};
+    wal-fg-alt: rgba({foreground.rgb}, 0.7);
+    wal-color1: {color1};
+    wal-color2: {color2};
+    wal-color3: {color3};
+    wal-color4: {color4};
+    wal-color5: {color5};
+    wal-color6: {color6};
+    wal-color7: {color7};
+    wal-color8: {color8};
+}}

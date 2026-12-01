@@ -1,0 +1,6 @@
+module IslandBackend
+linktarget IslandBackendPlugin
+optional plugin IslandBackendPlugin
+classname IslandBackendPlugin
+typeinfo IslandBackend.qmltypes
+
